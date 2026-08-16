@@ -116,18 +116,55 @@ export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
 
         <div className="grid grid-cols-3 gap-1">
           <span className="text-stone-500 font-semibold">Name:</span>
-          <span className="col-span-2 font-bold text-stone-900">{customer.name}</span>
+          <span className="col-span-2 font-bold text-stone-900">{customer.fullName || customer.name}</span>
         </div>
 
         <div className="grid grid-cols-3 gap-1">
           <span className="text-stone-500 font-semibold">Phone:</span>
-          <span className="col-span-2 font-bold text-stone-900">{customer.phone}</span>
+          <span className="col-span-2 font-bold text-stone-900">{customer.phoneNumber || customer.phone}</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-1">
-          <span className="text-stone-500 font-semibold">Address:</span>
-          <span className="col-span-2 font-medium text-stone-800 leading-snug">{customer.address}</span>
-        </div>
+        {customer.houseNumber && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">House / Flat:</span>
+            <span className="col-span-2 font-medium text-stone-800">{customer.houseNumber}</span>
+          </div>
+        )}
+
+        {customer.buildingName && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Building:</span>
+            <span className="col-span-2 font-medium text-stone-800">{customer.buildingName}</span>
+          </div>
+        )}
+
+        {customer.floor && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Floor:</span>
+            <span className="col-span-2 font-medium text-stone-800">{customer.floor}</span>
+          </div>
+        )}
+
+        {customer.area && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Area / Locality:</span>
+            <span className="col-span-2 font-medium text-stone-800">{customer.area}</span>
+          </div>
+        )}
+
+        {customer.landmark && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Landmark:</span>
+            <span className="col-span-2 font-medium text-stone-800">{customer.landmark}</span>
+          </div>
+        )}
+
+        {(!customer.houseNumber && customer.address) && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Address:</span>
+            <span className="col-span-2 font-medium text-stone-800 leading-snug">{customer.address}</span>
+          </div>
+        )}
 
         {customer.pincode && (
           <div className="grid grid-cols-3 gap-1">
@@ -151,10 +188,12 @@ export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
           </div>
         )}
 
-        {customer.instructions && customer.instructions.trim() !== '' && (
+        {(customer.specialInstructions || customer.instructions) && (
           <div className="grid grid-cols-3 gap-1 pt-1 border-t border-stone-200/60">
             <span className="text-stone-500 font-semibold">Note:</span>
-            <span className="col-span-2 italic text-amber-800 font-medium">"{customer.instructions}"</span>
+            <span className="col-span-2 italic text-amber-800 font-medium">
+              "{customer.specialInstructions || customer.instructions}"
+            </span>
           </div>
         )}
       </div>

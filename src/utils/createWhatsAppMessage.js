@@ -2,7 +2,31 @@ import { calculateSubtotal, calculateCartTotals } from './calculateCartTotal';
 import { RESTAURANT_MAPS_LINK } from './distanceUtils';
 
 /**
- * Generates the WhatsApp order message formatted exactly according to requirements.
+ * Formats a single combined address string for display/fallback.
+ * @param {Object} customer
+ * @returns {string}
+ */
+export function formatCustomerAddressString(customer) {
+  if (!customer) return '';
+  
+  // If structured fields exist
+  const parts = [];
+  if (customer.houseNumber) parts.push(customer.houseNumber);
+  if (customer.buildingName) parts.push(customer.buildingName);
+  if (customer.floor) parts.push(`Floor ${customer.floor}`);
+  if (customer.area) parts.push(customer.area);
+  if (customer.landmark) parts.push(`Near ${customer.landmark}`);
+  if (customer.pincode) parts.push(`Pincode: ${customer.pincode}`);
+
+  if (parts.length > 0) {
+    return parts.join(', ');
+  }
+
+  return customer.address || '';
+}
+
+/**
+ * Generates the WhatsApp order message formatted cleanly with structured customer details.
  *
  * @param {Array}  cart     - Array of cart items
  * @param {Object} customer - Customer details
@@ -37,8 +61,20 @@ export function createWhatsAppMessage(cart, customer) {
   totalsBlock += `\n*Total: ₹${totalAmount}*`;
 
   // ── Address block ─────────────────────────────────────────────────────────
-  const pincodeLine = customer.pincode ? `\nPincode: ${customer.pincode}` : '';
-  const addressBlock = `${customer.address || ''}${pincodeLine}`;
+  let addressLines = [];
+  if (customer.houseNumber || customer.buildingName || customer.area) {
+    if (customer.houseNumber) addressLines.push(`House/Flat: ${customer.houseNumber}`);
+    if (customer.buildingName) addressLines.push(`Building/Apt: ${customer.buildingName}`);
+    if (customer.floor) addressLines.push(`Floor: ${customer.floor}`);
+    if (customer.area) addressLines.push(`Area/Locality: ${customer.area}`);
+    if (customer.landmark) addressLines.push(`Landmark: ${customer.landmark}`);
+    if (customer.pincode) addressLines.push(`Pincode: ${customer.pincode}`);
+  } else if (customer.address) {
+    addressLines.push(customer.address);
+    if (customer.pincode) addressLines.push(`Pincode: ${customer.pincode}`);
+  }
+
+  const addressText = addressLines.join('\n');
 
   // ── Location line (Google Maps link when GPS was used) ────────────────────
   let locationLine = '';
@@ -51,10 +87,11 @@ export function createWhatsAppMessage(cart, customer) {
   const restaurantNote = `\n\n📌 Restaurant Location: ${RESTAURANT_MAPS_LINK}`;
 
   // ── Full message ──────────────────────────────────────────────────────────
-  let message = `🍽️ *New Order — Bhokaali Bhoj*\n\n*Items Ordered:*\n${itemsList}\n\n*Billing:*\n${totalsBlock}\n\n*Customer Details:*\nName: ${customer.name || ''}\nPhone: ${customer.phone || ''}\nAddress: ${addressBlock}${locationLine}`;
+  let message = `🍽️ *New Order — Bhokaali Bhoj*\n\n*Items Ordered:*\n${itemsList}\n\n*Billing:*\n${totalsBlock}\n\n*Customer Details:*\nName: ${customer.fullName || customer.name || ''}\nPhone: ${customer.phoneNumber || customer.phone || ''}\n\n*Delivery Address:*\n${addressText}${locationLine}`;
 
-  if (customer.instructions && customer.instructions.trim() !== '') {
-    message += `\n\n💬 Special Instructions: ${customer.instructions.trim()}`;
+  const instructions = customer.specialInstructions || customer.instructions;
+  if (instructions && instructions.trim() !== '') {
+    message += `\n\n💬 Special Instructions: ${instructions.trim()}`;
   }
 
   message += restaurantNote;
