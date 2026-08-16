@@ -11,8 +11,12 @@ export default function Footer() {
           
           {/* Brand */}
           <div className="space-y-1">
-            <div className="flex items-center justify-center md:justify-start space-x-2">
-              <Utensils className="w-5 h-5 text-orange-500" />
+            <div className="flex items-center justify-center md:justify-start space-x-2.5">
+              <img 
+                src={RESTAURANT_INFO.logoUrl} 
+                alt={RESTAURANT_INFO.name}
+                className="w-7 h-7 rounded-lg object-contain"
+              />
               <span className="font-serif text-2xl font-bold text-white tracking-tight">
                 {RESTAURANT_INFO.name}
               </span>

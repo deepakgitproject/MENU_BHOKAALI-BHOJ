@@ -15,6 +15,7 @@ export default function CartDrawer() {
     totalItems,
     subtotal,
     deliveryFee,
+    distanceCharge,
     totalAmount,
     isFreeDelivery,
     amountNeededForFreeDelivery,
@@ -213,6 +214,12 @@ export default function CartDrawer() {
                     <span className="font-semibold text-orange-700">+₹{deliveryFee}</span>
                   )}
                 </div>
+                {distanceCharge > 0 && (
+                  <div className="flex items-center justify-between text-amber-800 font-medium">
+                    <span>Distance Surcharge (2-5km)</span>
+                    <span className="font-semibold text-orange-700">+₹{distanceCharge}</span>
+                  </div>
+                )}
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-sm sm:text-base font-extrabold text-stone-900">
                   <span>Total Amount</span>
                   <span className="text-orange-700 text-lg sm:text-xl">₹{totalAmount}</span>

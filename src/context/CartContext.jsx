@@ -6,6 +6,20 @@ const CartContext = createContext();
 const CART_STORAGE_KEY = 'bhokaali-bhoj-cart';
 const CUSTOMER_STORAGE_KEY = 'bhokaali-bhoj-customer';
 
+const DEFAULT_CUSTOMER = {
+  name: '',
+  phone: '',
+  address: '',
+  pincode: '',
+  instructions: '',
+  // Location enrichment fields
+  coords: null,         // { lat, lng } from GPS | null
+  locationMode: 'none', // 'none' | 'gps' | 'manual'
+  distanceKm: null,     // computed distance in km | null
+  distanceCharge: 0,    // 0 or 20 depending on distance
+  mapsLink: null,       // google maps link when GPS used
+};
+
 export function CartProvider({ children }) {
   // 1. Hydrate cart from localStorage
   const [cart, setCart] = useState(() => {
@@ -23,11 +37,11 @@ export function CartProvider({ children }) {
     try {
       const savedCustomer = localStorage.getItem(CUSTOMER_STORAGE_KEY);
       return savedCustomer
-        ? JSON.parse(savedCustomer)
-        : { name: '', phone: '', address: '', instructions: '' };
+        ? { ...DEFAULT_CUSTOMER, ...JSON.parse(savedCustomer) }
+        : { ...DEFAULT_CUSTOMER };
     } catch (err) {
       console.error('Failed to parse customer details from localStorage', err);
-      return { name: '', phone: '', address: '', instructions: '' };
+      return { ...DEFAULT_CUSTOMER };
     }
   });
 
@@ -125,8 +139,7 @@ export function CartProvider({ children }) {
 
   // Clear stored customer details
   const clearCustomerDetails = () => {
-    const emptyCustomer = { name: '', phone: '', address: '', instructions: '' };
-    setCustomer(emptyCustomer);
+    setCustomer({ ...DEFAULT_CUSTOMER });
     try {
       localStorage.removeItem(CUSTOMER_STORAGE_KEY);
     } catch (err) {
@@ -156,7 +169,7 @@ export function CartProvider({ children }) {
     setIsCartOpen(false);
   };
 
-  const totals = calculateCartTotals(cart);
+  const totals = calculateCartTotals(cart, customer.distanceCharge || 0);
 
   return (
     <CartContext.Provider
@@ -168,6 +181,7 @@ export function CartProvider({ children }) {
         totalItems: totals.totalItems,
         subtotal: totals.subtotal,
         deliveryFee: totals.deliveryFee,
+        distanceCharge: totals.distanceCharge,
         totalAmount: totals.totalAmount,
         isFreeDelivery: totals.isFreeDelivery,
         amountNeededForFreeDelivery: totals.amountNeededForFreeDelivery,

@@ -39,9 +39,11 @@ export default function Header({ onSearchClick }) {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
             className="cursor-pointer group flex items-center space-x-2.5 sm:space-x-3 active:scale-98 transition-transform"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-700 text-white flex items-center justify-center shadow-sm group-hover:bg-orange-800 transition-colors">
-              <Utensils className="w-5 h-5" />
-            </div>
+            <img 
+              src={RESTAURANT_INFO.logoUrl} 
+              alt={RESTAURANT_INFO.name}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shadow-sm group-hover:scale-105 transition-transform"
+            />
             <div>
               <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-stone-900 block leading-tight">
                 BHOKAALI BHOJ

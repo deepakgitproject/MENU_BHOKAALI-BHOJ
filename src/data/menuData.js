@@ -9,6 +9,7 @@ export const RESTAURANT_INFO = {
   minOrder: "₹150",
   deliveryNote: "Free Home Delivery",
   timing: "Open All Night (24/7 Delivery)",
+  logoUrl: "https://res.cloudinary.com/deepak0011/image/upload/c_limit,w_200,q_auto,f_auto/v1786891229/BHOKALI_BHOJ_RESTRAUEANT_LOGO.png",
 };
 
 export const CATEGORIES = [

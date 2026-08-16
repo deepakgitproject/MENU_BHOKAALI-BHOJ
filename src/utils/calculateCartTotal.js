@@ -12,14 +12,19 @@ export function calculateSubtotal(item) {
 }
 
 /**
- * Calculates total item count, food subtotal, delivery fee, and grand total amount for the cart.
+ * Calculates total item count, food subtotal, delivery fee, distance charge, and grand total
+ * amount for the cart.
+ *
+ * @param {Array}  cart           - Array of cart items
+ * @param {number} [distanceCharge=0] - Extra distance charge in ₹ (0 or 20 based on GPS distance)
  */
-export function calculateCartTotals(cart) {
+export function calculateCartTotals(cart, distanceCharge = 0) {
   if (!Array.isArray(cart) || cart.length === 0) {
     return {
       subtotal: 0,
       totalItems: 0,
       deliveryFee: 0,
+      distanceCharge: 0,
       totalAmount: 0,
       minOrderValue: MIN_FREE_DELIVERY_ORDER,
       amountNeededForFreeDelivery: MIN_FREE_DELIVERY_ORDER,
@@ -41,13 +46,15 @@ export function calculateCartTotals(cart) {
 
   const isFreeDelivery = subtotal >= MIN_FREE_DELIVERY_ORDER;
   const deliveryFee = subtotal > 0 && !isFreeDelivery ? STANDARD_DELIVERY_FEE : 0;
-  const totalAmount = subtotal + deliveryFee;
+  const extraDistanceCharge = typeof distanceCharge === 'number' ? distanceCharge : 0;
+  const totalAmount = subtotal + deliveryFee + extraDistanceCharge;
   const amountNeededForFreeDelivery = isFreeDelivery ? 0 : MIN_FREE_DELIVERY_ORDER - subtotal;
 
   return {
     subtotal,
     totalItems,
     deliveryFee,
+    distanceCharge: extraDistanceCharge,
     totalAmount,
     minOrderValue: MIN_FREE_DELIVERY_ORDER,
     amountNeededForFreeDelivery,

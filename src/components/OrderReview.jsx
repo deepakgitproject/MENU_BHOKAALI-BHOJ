@@ -5,7 +5,7 @@ import { calculateSubtotal } from '../utils/calculateCartTotal';
 import { buildWhatsAppUrl, createWhatsAppMessage } from '../utils/createWhatsAppMessage';
 
 export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
-  const { cart, customer, subtotal, deliveryFee, totalAmount, isFreeDelivery } = useCart();
+  const { cart, customer, subtotal, deliveryFee, distanceCharge, totalAmount, isFreeDelivery } = useCart();
   const [copied, setCopied] = useState(false);
   const [popupBlocked, setPopupBlocked] = useState(false);
 
@@ -95,6 +95,12 @@ export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
               <span className="font-semibold text-orange-700">+₹{deliveryFee}</span>
             )}
           </div>
+          {distanceCharge > 0 && (
+            <div className="flex items-center justify-between text-stone-600">
+              <span>Distance Surcharge (2-5km)</span>
+              <span className="font-semibold text-orange-700">+₹{distanceCharge}</span>
+            </div>
+          )}
           <div className="flex items-center justify-between text-sm sm:text-base font-extrabold text-stone-900 border-t border-stone-200 pt-1.5">
             <span>Grand Total</span>
             <span className="text-orange-700">₹{totalAmount}</span>
@@ -122,6 +128,28 @@ export default function OrderReview({ onBack, onWhatsAppOrderSent }) {
           <span className="text-stone-500 font-semibold">Address:</span>
           <span className="col-span-2 font-medium text-stone-800 leading-snug">{customer.address}</span>
         </div>
+
+        {customer.pincode && (
+          <div className="grid grid-cols-3 gap-1">
+            <span className="text-stone-500 font-semibold">Pincode:</span>
+            <span className="col-span-2 font-mono font-bold text-stone-900">{customer.pincode}</span>
+          </div>
+        )}
+
+        {customer.locationMode === 'gps' && customer.mapsLink && (
+          <div className="grid grid-cols-3 gap-1 pt-1 border-t border-stone-200/60">
+            <span className="text-stone-500 font-semibold">GPS Location:</span>
+            <a
+              href={customer.mapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 font-semibold text-emerald-700 underline flex items-center gap-1"
+            >
+              <span>View Map Location</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        )}
 
         {customer.instructions && customer.instructions.trim() !== '' && (
           <div className="grid grid-cols-3 gap-1 pt-1 border-t border-stone-200/60">

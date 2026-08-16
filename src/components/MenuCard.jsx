@@ -3,6 +3,7 @@ import { Flame, Info, Plus, Minus, Check } from 'lucide-react';
 import { handleImageError } from '../utils/imageFallback';
 import { parsePrice } from '../utils/priceParser';
 import { useCart } from '../context/CartContext';
+import ResponsiveImage from './ResponsiveImage';
 
 export default function MenuCard({ item }) {
   const { cart, addToCart, updateQuantity } = useCart();
@@ -27,9 +28,8 @@ export default function MenuCard({ item }) {
       
       {/* Food Image Container */}
       <div className="relative aspect-[16/9] sm:aspect-[4/3] bg-stone-100 overflow-hidden shrink-0">
-        <img
-          src={item.image}
-          onError={handleImageError}
+        <ResponsiveImage
+          item={item}
           alt={item.name}
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

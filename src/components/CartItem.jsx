@@ -2,6 +2,7 @@ import React from 'react';
 import { Plus, Minus, Trash2 } from 'lucide-react';
 import { handleImageError } from '../utils/imageFallback';
 import { calculateSubtotal } from '../utils/calculateCartTotal';
+import ResponsiveImage from './ResponsiveImage';
 
 export default function CartItem({ item, onUpdateQuantity, onRemove }) {
   const subtotal = calculateSubtotal(item);
@@ -11,9 +12,8 @@ export default function CartItem({ item, onUpdateQuantity, onRemove }) {
       
       {/* Item Image */}
       <div className="w-16 h-16 rounded-lg bg-stone-200 overflow-hidden shrink-0 border border-stone-200">
-        <img
-          src={item.image}
-          onError={handleImageError}
+        <ResponsiveImage
+          item={item}
           alt={item.name}
           className="w-full h-full object-cover"
         />
